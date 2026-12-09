@@ -1,0 +1,26 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      runtime: 22   
+  pre_build:
+    commands:
+        - echo "Nothing to do in the pre_build phase..."
+  build:
+    commands:
+      - echo "Build started on `date`"
+      - npm install
+      - echo "npm install completed on `date`"
+      - npm run build
+      - echo "npm build completed on `date`"
+  post_build:
+    commands:
+      - echo "build completed on `date`"
+      - ls ./dist/
+
+artifacts:
+  files:
+    - ./dist/*
+    - ./dist/assets/*
+  #  - appspec.yml
