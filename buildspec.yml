@@ -3,9 +3,8 @@ version: 0.2
 
 phases:
   install:
-    commands:
-      runtime-versions:
-        nodejs: 26
+    runtime-versions:
+      nodejs: 24
 
   pre_build:
     commands:
@@ -28,7 +27,7 @@ phases:
   post_build:
     commands:
       - echo Build completed on `date`
-      - printf '[{"name":"1218-test","imageUri":"835090871249.dkr.ecr.ap-northeast-1.amazonaws.com/1218-test:%s"}]' $TAG > imagedefinitions.json
+      - printf '[{"name":"mynginx","imageUri":"835090871249.dkr.ecr.ap-northeast-1.amazonaws.com/1218-test:%s"}]' $TAG > imagedefinitions.json
       - cat imagedefinitions.json
 
 
